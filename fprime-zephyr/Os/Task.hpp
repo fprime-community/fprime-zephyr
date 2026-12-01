@@ -10,7 +10,7 @@
 #include <Os/Mutex.hpp>
 #include <Fw/Deprecate.hpp>
 #include <zephyr/kernel.h>
-#include <Os/Task.hpp>
+#include <Os/Interfaces/TaskInterface.hpp>
 namespace Os {
 namespace Zephyr {
 namespace Task {
@@ -84,6 +84,10 @@ namespace Task {
         //! \param interval: delay time
         //! \return status of the delay
         Status _delay(const Fw::TimeInterval& interval) override;
+
+        //! \brief Zephyr tasks are scheduled by the kernel
+        //! \return false
+        bool isCooperative() override;
 
         //! \brief return the underlying task handle (implementation specific)
         //! \return internal task handle representation

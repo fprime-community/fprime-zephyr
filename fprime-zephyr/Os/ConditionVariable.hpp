@@ -4,7 +4,7 @@
 // ======================================================================
 #ifndef OS_ZEPHYR_CONDITION_VARIABLE_HPP
 #define OS_ZEPHYR_CONDITION_VARIABLE_HPP
-#include "Os/Condition.hpp"
+#include <Os/Interfaces/ConditionVariableInterface.hpp>
 #include <zephyr/kernel.h>
 
 namespace Os {

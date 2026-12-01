@@ -19,6 +19,10 @@ bool isNewer(const ZephyrRawTimeHandle& a, const ZephyrRawTimeHandle& b) {
            ((a.m_seconds == b.m_seconds) && (a.m_micros >= b.m_micros)));
 }
 
+ZephyrRawTime::ZephyrRawTime(RawTimeSource source) {
+    FW_ASSERT(RawTimeSource::RAWTIME_DEFAULT == source, source);
+}
+
 ZephyrRawTime::Status ZephyrRawTime::now() {
     U32 uptime_millsec = k_uptime_get();
     this->m_handle.m_seconds = uptime_millsec / 1000;
@@ -26,10 +30,10 @@ ZephyrRawTime::Status ZephyrRawTime::now() {
     return Status::OP_OK;
 }
 
-ZephyrRawTime::Status ZephyrRawTime::getTimeInterval(const Os::RawTime& other, Fw::TimeInterval& interval) const {
+ZephyrRawTime::Status ZephyrRawTime::getTimeInterval(const RawTimeInterface& other, Fw::TimeInterval& interval) const {
     interval.set(0, 0);
     const ZephyrRawTimeHandle& my_handle = this->m_handle;
-    const ZephyrRawTimeHandle& other_handle = static_cast<const ZephyrRawTimeHandle&>(*const_cast<Os::RawTime&>(other).getHandle());
+    const ZephyrRawTimeHandle& other_handle = static_cast<const ZephyrRawTimeHandle&>(*const_cast<RawTimeInterface&>(other).getHandle());
 
 
     const ZephyrRawTimeHandle& newer = isNewer(my_handle, other_handle) ? my_handle : other_handle;

@@ -2,7 +2,7 @@
 // \title fprime-zephyr/Os/File.hpp
 // \brief Zephyr implementation for Os::File, header and test definitions
 // ======================================================================
-#include <Os/File.hpp>
+#include <Os/Interfaces/FileInterface.hpp>
 #include <zephyr/fs/fs.h>
 #ifndef OS_ZEPHYR_FILE_HPP
 #define OS_ZEPHYR_FILE_HPP

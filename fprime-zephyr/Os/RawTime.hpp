@@ -6,7 +6,7 @@
 #define OS_ZEPHYR_RAWTIME_HPP
 
 #include <zephyr/kernel.h>
-#include <Os/RawTime.hpp>
+#include <Os/Interfaces/RawTimeInterface.hpp>
 
 namespace Os {
 namespace Zephyr {
@@ -26,6 +26,10 @@ class ZephyrRawTime : public RawTimeInterface {
   public:
     //! \brief constructor
     ZephyrRawTime() = default;
+
+    //! \brief constructor from a source
+    //! \param source: must be RAWTIME_DEFAULT, the only source Zephyr supplies
+    explicit ZephyrRawTime(RawTimeSource source);
 
     //! \brief destructor
     ~ZephyrRawTime() override = default;
@@ -53,7 +57,7 @@ class ZephyrRawTime : public RawTimeInterface {
     //! \param other The other RawTimeHandle to compare against.
     //! \param interval Output parameter to store the calculated time interval.
     //! \return Status indicating the result of the operation.
-    Status getTimeInterval(const Os::RawTime& other, Fw::TimeInterval& interval) const override;
+    Status getTimeInterval(const RawTimeInterface& other, Fw::TimeInterval& interval) const override;
 
     //! \brief Serialize the contents of the RawTimeInterface object into a buffer.
     //!
