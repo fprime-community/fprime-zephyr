@@ -5,7 +5,7 @@
 #ifndef OS_Zephyr_MUTEX_HPP
 #define OS_Zephyr_MUTEX_HPP
 #include <zephyr/kernel.h>
-#include <Os/Mutex.hpp>
+#include <Os/Interfaces/MutexInterface.hpp>
 
 namespace Os {
 namespace Zephyr {

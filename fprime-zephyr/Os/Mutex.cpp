@@ -7,6 +7,7 @@
 // ======================================================================
 #include <Fw/Types/Assert.hpp>
 #include "fprime-zephyr/Os/Mutex.hpp"
+#include <Os/Mutex.hpp>
 
 namespace Os {
 namespace Zephyr {

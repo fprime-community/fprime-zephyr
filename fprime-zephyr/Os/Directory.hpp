@@ -4,7 +4,7 @@
 // ======================================================================
 #ifndef FPRIME_ZEPHYR_OS_DIRECTORY_HPP
 #define FPRIME_ZEPHYR_OS_DIRECTORY_HPP
-#include "Os/Directory.hpp"
+#include <Os/Interfaces/DirectoryInterface.hpp>
 #include <zephyr/fs/fs_interface.h>
 
 namespace Os {

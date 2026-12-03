@@ -2,7 +2,7 @@
 // \title Os/Zephyr/Console.hpp
 // \brief Zephyr implementation for Os::Console, header and test definitions
 // ======================================================================
-#include <Os/Console.hpp>
+#include <Os/Interfaces/ConsoleInterface.hpp>
 #ifndef OS_Zephyr_Console_HPP
 #define OS_Zephyr_Console_HPP
 

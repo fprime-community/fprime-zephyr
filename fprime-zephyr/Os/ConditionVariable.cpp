@@ -9,6 +9,7 @@
 #include "Fw/Logger/Logger.hpp"
 #include "fprime-zephyr/Os/Mutex.hpp"
 #include "fprime-zephyr/Os/ConditionVariable.hpp"
+#include <Os/Mutex.hpp>
 
 
 namespace Os {

@@ -4,7 +4,6 @@ register_fprime_implementation(
         Os_Task_Zephyr
     SOURCES
        "${CMAKE_CURRENT_LIST_DIR}/Task.cpp"
-       "${CMAKE_CURRENT_LIST_DIR}/DefaultTask.cpp"
     HEADERS
        "${CMAKE_CURRENT_LIST_DIR}/Task.hpp"
     DEPENDS
@@ -14,13 +13,14 @@ register_fprime_implementation(
         Fw_Time
     IMPLEMENTS
         Os_Task
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/TaskSelection.hpp"
 )
 register_fprime_implementation(
         Os_Mutex_Zephyr
     SOURCES
        "${CMAKE_CURRENT_LIST_DIR}/Mutex.cpp"
        "${CMAKE_CURRENT_LIST_DIR}/ConditionVariable.cpp"
-       "${CMAKE_CURRENT_LIST_DIR}/DefaultMutex.cpp"
     HEADERS
       "${CMAKE_CURRENT_LIST_DIR}/Mutex.hpp"
       "${CMAKE_CURRENT_LIST_DIR}/ConditionVariable.hpp"
@@ -30,13 +30,15 @@ register_fprime_implementation(
         Fw_Time
     IMPLEMENTS
         Os_Mutex
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/MutexSelection.hpp"
+        "${CMAKE_CURRENT_LIST_DIR}/selection/ConditionVariableSelection.hpp"
 )
 
 register_fprime_implementation(
         Os_RawTime_Zephyr
     SOURCES
        "${CMAKE_CURRENT_LIST_DIR}/RawTime.cpp"
-       "${CMAKE_CURRENT_LIST_DIR}/DefaultRawTime.cpp"
     HEADERS
        "${CMAKE_CURRENT_LIST_DIR}/RawTime.hpp"
     DEPENDS
@@ -46,13 +48,14 @@ register_fprime_implementation(
         Fw_Time
     IMPLEMENTS
         Os_RawTime
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/RawTimeSelection.hpp"
 )
 
 register_fprime_implementation(
         Os_Console_Zephyr
     SOURCES
        "${CMAKE_CURRENT_LIST_DIR}/Console.cpp"
-       "${CMAKE_CURRENT_LIST_DIR}/DefaultConsole.cpp"
     HEADERS
        "${CMAKE_CURRENT_LIST_DIR}/Console.hpp"
     DEPENDS
@@ -60,6 +63,8 @@ register_fprime_implementation(
         kernel
     IMPLEMENTS
         Os_Console
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/ConsoleSelection.hpp"
 )
 
 register_fprime_implementation(
@@ -117,5 +122,8 @@ register_fprime_implementation(
     "${CMAKE_CURRENT_LIST_DIR}/File.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/FileSystem.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/Directory.cpp"
-    "${CMAKE_CURRENT_LIST_DIR}/DefaultFile.cpp"
+    CONFIGURATION_HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/selection/FileSelection.hpp"
+        "${CMAKE_CURRENT_LIST_DIR}/selection/FileSystemSelection.hpp"
+        "${CMAKE_CURRENT_LIST_DIR}/selection/DirectorySelection.hpp"
 )

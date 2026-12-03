@@ -63,6 +63,10 @@ namespace Task {
         return Os::Task::Status::JOIN_ERROR;
     }
 
+    bool ZephyrTask::isCooperative() {
+        return false;
+    }
+
     TaskHandle* ZephyrTask::getHandle() {
         return &this->m_handle;
     }
