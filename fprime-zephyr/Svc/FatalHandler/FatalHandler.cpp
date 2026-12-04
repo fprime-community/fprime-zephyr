@@ -47,8 +47,9 @@ namespace Zephyr {
 
   void FatalHandler::FatalReceive_handler(
         const FwIndexType portNum,
-        FwEventIdType Id) {
-      Fw::Logger::log("FATAL %" PRI_FwEventIdType "handled.\n",Id);
+        FwEventIdType Id,
+        const Fw::LogBuffer& args) {
+      Fw::Logger::log("FATAL %" PRI_FwEventIdType "handled.\n", Id);
       Os::Task::delay(Fw::TimeInterval(0, 1000)); // Delay to allow log to be processed
       this->reboot(); // Reboot the system
     }
