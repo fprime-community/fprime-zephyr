@@ -10,6 +10,11 @@ inputs:
     required: false
     default: "all"
     type: string
+  toolchains:
+    description: "Space-separated Zephyr SDK toolchains to install: one per approved board architecture. Add a toolchain here when a board needing it is approved. Empty installs every toolchain."
+    required: false
+    default: "arm-zephyr-eabi"
+    type: string
 runs:
   using: "composite"
   steps:
@@ -31,11 +36,31 @@ runs:
     # cache is saved from default-branch runs (schedule / push / dispatch),
     # which every PR can read via restore-keys.
     #
+    # The full SDK carries a toolchain for every architecture Zephyr supports and makes up
+    # most of the cache, so only the toolchains in `inputs.toolchains` are installed. The
+    # toolchain set is part of the key (and of the restore prefix): a changed set starts
+    # from an empty cache instead of inheriting an SDK that holds other toolchains.
+    #
     # The save must be an explicit main step rather than the post step of
     # actions/cache: composite action post steps evaluate with an empty
     # `inputs` context (actions/runner#2009), so a post-step save hashes the
     # wrong path list into the cache version and the resulting entry can
     # never be restored.
+    - name: "Resolve SDK toolchains"
+      id: toolchains
+      if: ${{ inputs.stage == 'all' || inputs.stage == 'build' }}
+      env:
+        TOOLCHAINS: ${{ inputs.toolchains }}
+      run: |
+        SORTED="$(echo ${TOOLCHAINS} | tr ' ' '\n' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+        if ! echo "${SORTED}" | grep -Eq '^[A-Za-z0-9_ -]*$'
+        then
+            echo "::error::Invalid toolchain list '${TOOLCHAINS}'"
+            exit 1
+        fi
+        echo "list=${SORTED}" >> "${GITHUB_OUTPUT}"
+        echo "slug=$(echo "${SORTED:-all}" | tr ' ' '+')" >> "${GITHUB_OUTPUT}"
+      shell: bash
     - name: "Restore Zephyr SDK and west modules"
       id: cache-restore
       if: ${{ inputs.stage == 'all' || inputs.stage == 'build' }}
@@ -47,15 +72,22 @@ runs:
           ${{ inputs.workspace_directory }}/modules
           ${{ inputs.workspace_directory }}/tools
           ${{ inputs.workspace_directory }}/bootloader
-        key: zephyr-workspace-${{ runner.os }}-${{ hashFiles('**/west.yml') }}
+        key: zephyr-workspace-${{ runner.os }}-${{ steps.toolchains.outputs.slug }}-${{ hashFiles('**/west.yml') }}
         restore-keys: |
-          zephyr-workspace-${{ runner.os }}-
+          zephyr-workspace-${{ runner.os }}-${{ steps.toolchains.outputs.slug }}-
     - name: "Zephyr Setup"
       if: ${{ inputs.stage == 'all' || inputs.stage == 'build' }}
+      env:
+        TOOLCHAINS: ${{ steps.toolchains.outputs.list }}
       run: |
           cd ${{ inputs.workspace_directory }}
           west update
-          west sdk install
+          if [ -n "${TOOLCHAINS}" ]
+          then
+              west sdk install --toolchains ${TOOLCHAINS}
+          else
+              west sdk install
+          fi
       shell: bash
     - name: "Save Zephyr SDK and west modules"
       if: ${{ (inputs.stage == 'all' || inputs.stage == 'build') && github.event_name != 'pull_request' && steps.cache-restore.outputs.cache-hit != 'true' }}
